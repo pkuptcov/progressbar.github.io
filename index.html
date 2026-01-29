@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Прогресс: 85% → 100% за 40 мин</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f0f0f0;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      text-align: center;
+    }
+    .progress-bar {
+      width: 300px;
+      height: 30px;
+      background: #e0e0e0;
+      border-radius: 15px;
+      overflow: hidden;
+      margin: 20px auto;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #4caf50;
+      width: 85%; /* начальное значение */
+      transition: width 0.3s ease;
+    }
+    #percentage {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="percentage">85%</div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="fill"></div>
+    </div>
+  </div>
+
+  <script>
+    const totalSeconds = 40 * 60; // 2400 секунд
+    const startPercent = 85;
+    const endPercent = 100;
+    const percentRange = endPercent - startPercent; // 15%
+
+    const fillElement = document.getElementById('fill');
+    const percentageElement = document.getElementById('percentage');
+
+    const startTime = Date.now();
+    const endTime = startTime + totalSeconds * 1000;
+
+    function updateProgress() {
+      const now = Date.now();
+      const elapsed = now - startTime;
+
+      if (elapsed >= totalSeconds * 1000) {
+        // Достигли 100%
+        fillElement.style.width = '100%';
+        percentageElement.textContent = '100%';
+        return;
+      }
+
+      // Линейный расчёт текущего процента
+      const progressFraction = elapsed / (totalSeconds * 1000);
+      const currentPercent = startPercent + progressFraction * percentRange;
+
+      // Обновляем UI
+      fillElement.style.width = `${currentPercent}%`;
+      percentageElement.textContent = `${currentPercent.toFixed(1)}%`;
+    }
+
+    // Первое обновление сразу
+    updateProgress();
+    // Далее — каждую секунду
+    setInterval(updateProgress, 1000);
+  </script>
+</body>
+</html>
